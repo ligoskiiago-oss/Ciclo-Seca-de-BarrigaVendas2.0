@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 350 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 350 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 25% 15%;
+
+    --primary: 350 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 100% 95%;
+    --secondary-foreground: 350 25% 25%;
+
+    --muted: 350 20% 96%;
+    --muted-foreground: 350 15% 45%;
+
+    --accent: 25 95% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 20% 90%;
+    --input: 350 20% 90%;
+    --ring: 350 75% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --coral: 15 85% 60%;
+    --coral-light: 15 85% 95%;
+    --rose: 350 75% 55%;
+    --rose-light: 350 75% 95%;
+    --peach: 25 100% 92%;
+    --cream: 40 60% 97%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(350, 75%, 55%) 0%, hsl(25, 95%, 60%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(40, 60%, 97%) 0%, hsl(0, 0%, 100%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(350, 75%, 98%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -5px hsl(350 75% 55% / 0.15);
+    --shadow-glow: 0 0 40px hsl(350 75% 55% / 0.2);
+    --shadow-card: 0 10px 40px -10px hsl(350 25% 15% / 0.1);
+
+    /* Fonts */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 350 25% 8%;
+    --foreground: 350 20% 95%;
+    --card: 350 25% 12%;
+    --card-foreground: 350 20% 95%;
+    --popover: 350 25% 12%;
+    --popover-foreground: 350 20% 95%;
+    --primary: 350 75% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 25% 18%;
+    --secondary-foreground: 350 20% 95%;
+    --muted: 350 25% 18%;
+    --muted-foreground: 350 15% 65%;
+    --accent: 25 95% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 350 25% 20%;
+    --input: 350 25% 20%;
+    --ring: 350 75% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.02); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--accent)) 50%,
+    hsl(var(--primary)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
